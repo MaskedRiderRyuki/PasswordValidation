@@ -6,6 +6,18 @@ public class PasswordValidator {
 
     static boolean validate(String pw) {
         // TODO: implement ตาม spec ใน README.md (R1-R6)
-        return false;
+        if (pw==null) throw new IllegalArgumentException();
+
+        if(pw.length()<MIN_LEN) return false;
+
+        if(pw.length()>MAX_LEN) return false;
+
+        boolean haslower = false;
+        boolean hasupper = false;
+        for(int i =0;i < pw.length();i++){
+            if(Character.isLowerCase(pw.charAt(i))) haslower = true;
+            if(Character.isUpperCase(pw.charAt(i))) hasupper = true;
+        }
+        return hasupper && haslower;
     }
 }

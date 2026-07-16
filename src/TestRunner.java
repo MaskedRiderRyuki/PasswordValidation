@@ -23,19 +23,22 @@ public class TestRunner {
         boolean threw = false;
         try { PasswordValidator.validate(null); }
         catch (IllegalArgumentException e) { threw = true; }
-        check("null -> throws IllegalArgumentException", threw);
+        check("null -> throws IllegalArgumentException", threw == true);
 
         // TODO: R2 - boundary ความยาว (เช่น 7, 8, 20, 21)
-
+        check("pw.len = 8", PasswordValidator.validate("Aa1a5678") == true );
+        check("pw.len = 20", PasswordValidator.validate("ABCdefghikg123456789") == true);
         // TODO: R3 - ไม่มีตัวพิมพ์ใหญ่ -> false
-
+        check("pw no upper" , PasswordValidator.validate("aaaaaaa123") == false);
         // TODO: R4 - ไม่มีตัวพิมพ์เล็ก -> false
-
+        check("pw no lower", PasswordValidator.validate("ABC123") == false);
         // TODO: R5 - ไม่มีตัวเลข -> false
-
+        check("pw no number", PasswordValidator.validate("ABCabc") == false);
         // TODO: R6 - มีช่องว่าง -> false
-
+        check("emty pw", PasswordValidator.validate(" ") == false);
         // TODO: boundary อื่นๆ ที่คุณคิดว่าจำเป็น
+        check("pw.len < 8", PasswordValidator.validate("Aa1a567") == false );
+        check("pw.len > 20", PasswordValidator.validate("ABCdefghikg1234567899") == false);
 
         System.out.println("==================================");
         System.out.printf("PASS %d / FAIL %d%n", pass, fail);
